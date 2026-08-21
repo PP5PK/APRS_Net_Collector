@@ -1,0 +1,21 @@
+# APRS Net Collector - example configuration
+# Copy to /etc/aprs-net-collector/collector.conf and edit.
+# This tool is receive-only; it never transmits anything.
+
+[aprsis]
+server = rotate.aprs2.net
+port = 14580
+# Your callsign with an SSID for the APRS-IS login (e.g. PP5PK-5).
+# Receive-only needs no verified passcode: -1 is fine for RX.
+login_call = N0CALL
+passcode = -1
+keepalive_interval = 20
+rx_timeout = 120
+
+[db]
+path = /var/lib/aprs-net-collector/collector.db
+
+[collector]
+# Nets to watch: Name|ADDRESSEE|CQ PREFIX, comma separated.
+# Leave empty for the built-in list (APRSThursday, Hamfinity, MYANET).
+# nets = APRSThursday|ANSRVR|CQ HOTG, Hamfinity|ANSRVR|CQ HAMFINITY, MYANET|MYANET|CQ MASUK
