@@ -35,28 +35,28 @@ You can change this list in the config (`[collector] nets`).
 ## Install
 
 ```bash
-sudo git clone https://github.com/PP5PK/aprs-net-collector.git /opt/aprs-net-collector
+sudo git clone https://github.com/PP5PK/aprs_net_collector.git /opt/aprs_net_collector
 sudo useradd --system --no-create-home --shell /usr/sbin/nologin aprscollector
-sudo mkdir -p /etc/aprs-net-collector /var/lib/aprs-net-collector
-sudo chown aprscollector:aprscollector /var/lib/aprs-net-collector
+sudo mkdir -p /etc/aprs_net_collector /var/lib/aprs_net_collector
+sudo chown aprscollector:aprscollector /var/lib/aprs_net_collector
 
-sudo cp /opt/aprs-net-collector/collector.conf.example /etc/aprs-net-collector/collector.conf
-sudo nano /etc/aprs-net-collector/collector.conf     # set your login_call
+sudo cp /opt/aprs_net_collector/collector.conf.example /etc/aprs_net_collector/collector.conf
+sudo nano /etc/aprs_net_collector/collector.conf     # set your login_call
 
-sudo cp /opt/aprs-net-collector/aprs-net-collector.service /etc/systemd/system/
+sudo cp /opt/aprs_net_collector/aprs_net_collector.service /etc/systemd/system/
 sudo systemctl daemon-reload
-sudo systemctl enable --now aprs-net-collector
-sudo journalctl -u aprs-net-collector -f
+sudo systemctl enable --now aprs_net_collector
+sudo journalctl -u aprs_net_collector -f
 ```
 
 ## Usage
 
 ```bash
 # Run in the foreground (or use the systemd service above):
-net_collector.py run -c /etc/aprs-net-collector/collector.conf
+net_collector.py run -c /etc/aprs_net_collector/collector.conf
 
 # Review what has been collected:
-net_collector.py list -c /etc/aprs-net-collector/collector.conf
+net_collector.py list -c /etc/aprs_net_collector/collector.conf
 net_collector.py list -c ... --net Hamfinity
 net_collector.py list -c ... --csv > callsigns.csv
 ```
@@ -71,7 +71,7 @@ login_call = PP5PK-5        # your callsign + SSID
 passcode = -1               # -1 is fine for receive-only
 
 [db]
-path = /var/lib/aprs-net-collector/collector.db
+path = /var/lib/aprs_net_collector/collector.db
 
 [collector]
 # nets = APRSThursday|ANSRVR|CQ HOTG, Hamfinity|ANSRVR|CQ HAMFINITY, MYANET|MYANET|CQ MASUK
