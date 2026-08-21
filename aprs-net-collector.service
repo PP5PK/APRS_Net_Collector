@@ -5,7 +5,7 @@ Wants=network-online.target
 
 [Service]
 Type=simple
-ExecStart=/usr/bin/python3 /opt/aprs-net-collector/net_collector.py run --config /etc/aprs-net-collector/collector.conf
+ExecStart=/usr/bin/python3 /opt/aprs_net_collector/net_collector.py run --config /etc/aprs_net_collector/collector.conf
 Restart=on-failure
 RestartSec=10
 User=aprscollector
@@ -13,7 +13,7 @@ Group=aprscollector
 ProtectSystem=strict
 ProtectHome=true
 NoNewPrivileges=true
-ReadWritePaths=/var/lib/aprs-net-collector
+ReadWritePaths=/var/lib/aprs_net_collector
 
 [Install]
 WantedBy=multi-user.target
