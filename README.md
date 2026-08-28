@@ -82,6 +82,8 @@ path = /var/lib/aprs_net_collector/collector.db
 A single table `collected(callsign, net, first_utc, last_utc, count)`, one row
 per (callsign, net), with a first/last-seen timestamp and a check-in count.
 
+---
+
 ## License
 
-MIT — see [LICENSE](LICENSE).
+Released under the **The Unlicense** License. See [`LICENSE`](LICENSE) for details.
